@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DigiVault – Buy &amp; Sell Digital Assets</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 1 — INTRO SPLASH                   -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="screen active" id="screen-intro">
+    <div class="intro-bg">
+      <div class="intro-noise"></div>
+      <div class="intro-glow"></div>
+    </div>
+    <div class="intro-content">
+      <div class="intro-logo-wrap">
+        <div class="intro-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="14" fill="white" fill-opacity="0.08"/>
+            <path d="M14 16l10-6 10 6v12l-10 6-10-6V16z" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M14 16l10 6 10-6" stroke="white" stroke-width="1.5"/>
+            <path d="M24 22v12" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h1 class="intro-logo">DigiVault</h1>
+      </div>
+      <p class="intro-tagline">Buy &amp; Sell Digital Assets Securely</p>
+      <div class="intro-loader">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 2 — AUTH CHOICE                    -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="screen" id="screen-auth">
+    <div class="auth-bg">
+      <div class="auth-overlay"></div>
+    </div>
+    <div class="auth-content">
+      <div class="auth-logo-wrap">
+        <div class="auth-icon">
+          <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+            <path d="M14 16l10-6 10 6v12l-10 6-10-6V16z" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M14 16l10 6 10-6" stroke="white" stroke-width="1.5"/>
+            <path d="M24 22v12" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h1 class="auth-logo" onclick="adminTap()" style="cursor:default;user-select:none;">DigiVault</h1>
+        <p class="auth-sub">Your Premium Digital Marketplace</p>
+      </div>
+      <div class="auth-buttons">
+        <button class="btn-primary" onclick="showScreen('screen-login')">Login</button>
+        <button class="btn-glass" onclick="showScreen('screen-signup')">Sign Up</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 3 — LOGIN                          -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="screen" id="screen-login">
+    <div class="form-screen">
+      <div class="form-header">
+        <button class="back-btn" onclick="showScreen('screen-auth')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="form-body">
+        <div class="form-brand">
+          <div class="form-icon-sm">
+            <svg width="22" height="22" viewBox="0 0 48 48" fill="none">
+              <path d="M14 16l10-6 10 6v12l-10 6-10-6V16z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+              <path d="M14 16l10 6 10-6" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M24 22v12" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <span>DigiVault</span>
+        </div>
+        <h2 class="form-title">Welcome Back!</h2>
+        <p class="form-desc">Please login to continue to your account</p>
+        <div class="input-group">
+          <label>Email</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.5"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="1.5"/></svg>
+            <input type="email" placeholder="yourname@gmail.com" id="login-email" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="1.5"/></svg>
+            <input type="password" placeholder="••••••••••" id="login-pass" />
+            <button class="toggle-pass" onclick="togglePass('login-pass', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+          </div>
+        </div>
+        <a href="#" class="forgot-link">Forgot Password?</a>
+        <button class="btn-primary full" onclick="showScreen('screen-success')">Login</button>
+        <div class="divider"><span>or</span></div>
+        <button class="btn-social google" onclick="showScreen('screen-success')">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Continue with Google
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 4 — SIGNUP                         -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="screen" id="screen-signup">
+    <div class="form-screen">
+      <div class="form-header">
+        <button class="back-btn" onclick="showScreen('screen-auth')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="form-body">
+        <div class="form-brand">
+          <div class="form-icon-sm">
+            <svg width="22" height="22" viewBox="0 0 48 48" fill="none">
+              <path d="M14 16l10-6 10 6v12l-10 6-10-6V16z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+              <path d="M14 16l10 6 10-6" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M24 22v12" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <span>DigiVault</span>
+        </div>
+        <h2 class="form-title">Sign Up</h2>
+        <p class="form-desc">Create a new account</p>
+        <div class="input-group">
+          <label>User Name</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+            <input type="text" placeholder="Name" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.5"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="1.5"/></svg>
+            <input type="email" placeholder="yourname@gmail.com" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="1.5"/></svg>
+            <input type="password" placeholder="••••••••••" id="su-pass" />
+            <button class="toggle-pass" onclick="togglePass('su-pass', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="1.5"/></svg>
+            <input type="password" placeholder="••••••••••" id="su-cpass" />
+            <button class="toggle-pass" onclick="togglePass('su-cpass', this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="terms-txt">By creating an account you have to agree with our <a href="#">terms &amp; conditions</a>.</p>
+        <button class="btn-primary full" onclick="showScreen('screen-success')">Create Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 5 — SUCCESS                        -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="screen" id="screen-success">
+    <div class="success-screen">
+      <div class="success-icon">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#22c55e" stroke-width="1.5"/><path d="M7 12.5l3.5 3.5 6.5-7" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 class="success-title">Successful!</h2>
+      <p class="success-desc">You have successfully registered to our app and start working in it.</p>
+      <button class="btn-primary" onclick="showScreen('screen-onboarding'); initOnboarding()">Start Shopping</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 6 — ONBOARDING                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="screen" id="screen-onboarding">
+    <div class="onboarding-wrap">
+      <div class="onboarding-slides" id="onboarding-slides">
+
+        <div class="onboarding-slide">
+          <div class="ob-img-wrap">
+            <div class="ob-img ob-img-1">
+              <div class="ob-icon-big">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                  <rect width="80" height="80" rx="24" fill="white" fill-opacity="0.06"/>
+                  <path d="M20 30l20-12 20 12v20l-20 12-20-12V30z" stroke="white" stroke-width="2" fill="none"/>
+                  <path d="M20 30l20 12 20-12" stroke="white" stroke-width="2"/>
+                  <path d="M40 42v20" stroke="white" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="ob-text">
+            <h2>Buy &amp; Sell Website Templates Easily</h2>
+            <p>Discover premium templates for every niche. Launch faster with professionally designed assets.</p>
+          </div>
+        </div>
+
+        <div class="onboarding-slide">
+          <div class="ob-img-wrap">
+            <div class="ob-img ob-img-2">
+              <div class="ob-icon-big">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                  <rect width="80" height="80" rx="24" fill="white" fill-opacity="0.06"/>
+                  <circle cx="40" cy="32" r="10" stroke="white" stroke-width="2"/>
+                  <path d="M22 58c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="ob-text">
+            <h2>Buy Secure Game Accounts Directly From Sellers</h2>
+            <p>Verified sellers. Safe transactions. Get the best accounts for PUBG, Fortnite, EA FC &amp; more.</p>
+          </div>
+        </div>
+
+        <div class="onboarding-slide">
+          <div class="ob-img-wrap">
+            <div class="ob-img ob-img-3">
+              <div class="ob-icon-big">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                  <rect width="80" height="80" rx="24" fill="white" fill-opacity="0.06"/>
+                  <circle cx="40" cy="40" r="18" stroke="white" stroke-width="2"/>
+                  <path d="M40 28v4M40 48v4M52 40h-4M32 40h-4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="40" cy="40" r="6" stroke="white" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="ob-text">
+            <h2>Buy DigiVault Coins To Unlock Premium Features</h2>
+            <p>Power your marketplace experience. Use Coins to access exclusive products and premium services.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="ob-footer">
+        <div class="ob-dots" id="ob-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <button class="btn-primary ob-btn" id="ob-next-btn" onclick="obNext()">Next</button>
+        <button class="ob-skip" onclick="showScreen('screen-home')">Skip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 7 — HOME                           -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="screen app-screen" id="screen-home">
+    <div class="app-wrap">
+
+      <div class="app-topbar">
+        <button class="icon-btn" id="menu-btn" onclick="toggleMenu()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="topbar-logo">DigiVault</div>
+        <div class="topbar-right">
+          <div class="coin-badge" onclick="showScreen('screen-coins')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#f59e0b" stroke-width="2"/><path d="M12 7v2m0 6v2M9 12h6" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span id="coin-count">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-bar-wrap" id="search-bar">
+        <div class="search-inner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="text" placeholder="Search digital assets..." id="search-input" />
+          <button onclick="toggleSearch()">✕</button>
+        </div>
+      </div>
+
+      <div class="app-scroll">
+
+        <!-- BANNER SLIDER -->
+        <div class="banner-slider" id="banner-slider">
+          <div class="banner-track" id="banner-track">
+            <div class="banner-slide banner-1">
+              <div class="banner-content">
+                <span class="banner-tag">🔥 Hot Deal</span>
+                <h3>Premium Game Accounts</h3>
+                <p>Top-rated sellers verified</p>
+                <button class="banner-btn" onclick="showCategoryProducts('Game Accounts')">Get Now</button>
+              </div>
+            </div>
+            <div class="banner-slide banner-2">
+              <div class="banner-content">
+                <span class="banner-tag">⚡ New</span>
+                <h3>Website Templates</h3>
+                <p>Modern designs from $9</p>
+                <button class="banner-btn" onclick="showCategoryProducts('Website Templates')">Get Now</button>
+              </div>
+            </div>
+            <div class="banner-slide banner-3">
+              <div class="banner-content">
+                <span class="banner-tag">🎨 Creative</span>
+                <h3>Canva Templates</h3>
+                <p>Stunning social media kits</p>
+                <button class="banner-btn" onclick="showCategoryProducts('Canva Templates')">Get Now</button>
+              </div>
+            </div>
+          </div>
+          <div class="banner-dots" id="banner-dots">
+            <span class="b-dot active"></span>
+            <span class="b-dot"></span>
+            <span class="b-dot"></span>
+          </div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <div class="section-header">
+          <h3>Categories</h3>
+          <a href="#" onclick="navTo('screen-categories'); return false;">View All</a>
+        </div>
+        <div class="cat-scroll">
+          <div class="cat-chip active" onclick="filterChip(this,'Game Accounts')"><span>🎮</span> Game Accounts</div>
+          <div class="cat-chip" onclick="filterChip(this,'Website Templates')"><span>🌐</span> Web Templates</div>
+          <div class="cat-chip" onclick="filterChip(this,'Canva Templates')"><span>🎨</span> Canva</div>
+          <div class="cat-chip" onclick="filterChip(this,'AI Tools')"><span>🤖</span> AI Tools</div>
+        </div>
+
+        <!-- POPULAR NOW -->
+        <div class="section-header">
+          <h3>Popular Now</h3>
+          <a href="#" onclick="showCategoryProducts('popular'); return false;">View All</a>
+        </div>
+        <div class="product-scroll" id="popular-products"></div>
+
+        <!-- LATEST PRODUCTS -->
+        <div class="section-header">
+          <h3>Latest Products</h3>
+          <a href="#" onclick="showCategoryProducts('latest'); return false;">View All</a>
+        </div>
+        <div class="product-scroll" id="latest-products"></div>
+
+        <div style="height:100px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 8 — CATEGORIES                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="screen app-screen" id="screen-categories">
+    <div class="app-wrap">
+      <div class="inner-topbar">
+        <button class="back-btn dark" onclick="navTo('screen-home')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2>Categories</h2>
+        <button class="icon-btn" onclick="toggleSearch()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="app-scroll" style="padding-top:16px;">
+        <div class="cat-grid" id="cat-grid"></div>
+        <div style="height:80px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 9 — SUBCATEGORIES                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="screen app-screen" id="screen-subcategories">
+    <div class="app-wrap">
+      <div class="inner-topbar">
+        <button class="back-btn dark" onclick="navTo('screen-categories')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2 id="subcat-title">Game Accounts</h2>
+        <div style="width:40px;"></div>
+      </div>
+      <div class="app-scroll" style="padding-top:16px;">
+        <div class="subcat-list" id="subcat-list"></div>
+        <div style="height:80px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 10 — PRODUCT LIST                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="screen app-screen" id="screen-products">
+    <div class="app-wrap">
+      <div class="inner-topbar">
+        <button class="back-btn dark" id="prod-back-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2 id="prod-list-title">Products</h2>
+        <button class="icon-btn" onclick="toggleSearch()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="app-scroll" style="padding-top:16px;">
+        <div class="product-grid" id="product-grid"></div>
+        <div style="height:80px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 11 — COINS                         -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="screen app-screen" id="screen-coins">
+    <div class="app-wrap">
+      <div class="inner-topbar">
+        <button class="back-btn dark" onclick="navTo('screen-home')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2>DigiVault Coins</h2>
+        <div style="width:40px;"></div>
+      </div>
+      <div class="app-scroll" style="padding-top:16px;">
+        <div class="coins-hero">
+          <div class="coins-icon">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#f59e0b" stroke-width="1.5"/><path d="M12 7v2m0 6v2M9 12h6" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <p class="coins-balance-label">Your Balance</p>
+          <h2 class="coins-balance" id="coins-balance-display">0 Coins</h2>
+        </div>
+        <h3 style="padding:0 20px 12px; font-size:15px; color:var(--text-primary);">Buy Coins</h3>
+        <div class="coins-packages" id="coins-packages"></div>
+        <div style="height:80px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCREEN 12 — NOTIFICATIONS                 -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="screen app-screen" id="screen-notifications">
+    <div class="app-wrap">
+      <div class="inner-topbar">
+        <button class="back-btn dark" onclick="navTo('screen-home')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2>Notifications</h2>
+        <div style="width:40px;"></div>
+      </div>
+      <div class="app-scroll" style="padding-top:16px;">
+        <div class="notif-list" id="notif-list"></div>
+        <div style="height:80px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- BOTTOM NAVIGATION                         -->
+  <!-- ═══════════════════════════════════════════ -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-btn active" data-screen="screen-home" onclick="navTo('screen-home', this)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="1.8"/><polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" data-screen="screen-categories" onclick="navTo('screen-categories', this)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>Categories</span>
+    </button>
+
+    <!-- CENTER POST BUTTON -->
+    <button class="nav-btn nav-post-btn" onclick="window.location.href='post.html'">
+      <div class="nav-post-circle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 5v14M5 12h14" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span>Post</span>
+    </button>
+
+    <button class="nav-btn" onclick="window.location.href='our-store.html'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M3 9l1-5h16l1 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M9 21V13h6v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Our Store</span>
+    </button>
+
+    <!-- Profile → standalone page -->
+    <button class="nav-btn" onclick="window.location.href='profile.html'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SIDE MENU OVERLAY                         -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="side-menu-overlay" id="side-overlay" onclick="toggleMenu()"></div>
+  <div class="side-menu" id="side-menu">
+    <div class="side-menu-header">
+      <div class="side-avatar">D</div>
+      <div>
+        <p class="side-name">DigiVault User</p>
+        <p class="side-email">user@digvault.com</p>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <a href="#" onclick="navTo('screen-home'); toggleMenu(); return false;">🏠 Home</a>
+      <a href="#" onclick="navTo('screen-categories'); toggleMenu(); return false;">📂 Categories</a>
+      <a href="post.html" onclick="toggleMenu()">📤 Post Item</a>
+      <a href="our-store.html" onclick="toggleMenu()">🏪 Our Store</a>
+      <a href="#" onclick="navTo('screen-coins'); toggleMenu(); return false;">🪙 Buy Coins</a>
+      <a href="#" onclick="navTo('screen-notifications'); toggleMenu(); return false;">🔔 Notifications</a>
+      <a href="profile.html" onclick="toggleMenu()">👤 Profile</a>
+      <a href="my-posts.html" onclick="toggleMenu()">📋 My Posts</a>
+    </nav>
+    <button class="side-logout" onclick="showScreen('screen-auth'); toggleMenu()">Logout</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CONTACT MODAL                             -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="contact-modal" onclick="closeModal(event)">
+    <div class="modal-card">
+      <h3>Contact Seller</h3>
+      <p>Send a message to the seller about this product.</p>
+      <textarea placeholder="Write your message..." rows="4"></textarea>
+      <button class="btn-primary full" onclick="document.getElementById('contact-modal').classList.remove('active')">Send Message</button>
+      <button class="btn-outline full" onclick="document.getElementById('contact-modal').classList.remove('active')">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- COIN PURCHASE MODAL                       -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="coin-modal" onclick="closeModal(event)">
+    <div class="modal-card">
+      <h3 id="coin-modal-title">Buy 100 Coins</h3>
+      <p id="coin-modal-desc">Unlock premium features with DigiVault coins.</p>
+      <div class="coin-modal-display">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#f59e0b" stroke-width="1.5"/><path d="M12 7v2m0 6v2M9 12h6" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span id="coin-modal-amount">100</span>
+      </div>
+      <button class="btn-primary full" onclick="buyCoinPackage()">Confirm Purchase</button>
+      <button class="btn-outline full" onclick="document.getElementById('coin-modal').classList.remove('active')">Cancel</button>
+    </div>
+  </div>
+
+  
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- ADMIN LOGIN MODAL (hidden — 5-tap trigger) -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="admin-modal" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="modal-card" style="gap:14px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <h3 style="flex:1;">Admin Access</h3>
+        <span style="background:#ef4444;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.06em;">RESTRICTED</span>
+      </div>
+      <p id="admin-modal-err" style="color:#ef4444;font-size:13px;font-weight:600;display:none;">Incorrect credentials.</p>
+      <div style="background:var(--bg-surface);border:1.5px solid var(--border);border-radius:var(--radius-md);overflow:hidden;">
+        <div style="padding:0 16px;border-bottom:1px solid var(--border);">
+          <label style="display:block;font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;padding-top:12px;margin-bottom:4px;">Email</label>
+          <input type="email" id="admin-modal-email" placeholder="admin@digivault.com" style="width:100%;border:none;outline:none;font-family:var(--font-body);font-size:15px;color:var(--text-primary);background:transparent;padding:4px 0 12px;" />
+        </div>
+        <div style="padding:0 16px;">
+          <label style="display:block;font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;padding-top:12px;margin-bottom:4px;">Password</label>
+          <input type="password" id="admin-modal-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doAdminModalLogin()" style="width:100%;border:none;outline:none;font-family:var(--font-body);font-size:15px;color:var(--text-primary);background:transparent;padding:4px 0 12px;" />
+        </div>
+      </div>
+      <button class="btn-primary full" onclick="doAdminModalLogin()">Access Admin Panel</button>
+      <button class="btn-outline full" onclick="document.getElementById('admin-modal').classList.remove('active')">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    /* ── Hidden admin 5-tap trigger ─────────── */
+    let _aTaps = 0, _aTimer = null;
+    function adminTap() {
+      _aTaps++;
+      if (_aTimer) clearTimeout(_aTimer);
+      _aTimer = setTimeout(() => { _aTaps = 0; }, 3000);
+      if (_aTaps >= 5) {
+        _aTaps = 0;
+        document.getElementById('admin-modal-email').value = '';
+        document.getElementById('admin-modal-pass').value  = '';
+        document.getElementById('admin-modal-err').style.display = 'none';
+        document.getElementById('admin-modal').classList.add('active');
+      }
+    }
+    function doAdminModalLogin() {
+      const email = document.getElementById('admin-modal-email').value;
+      const pass  = document.getElementById('admin-modal-pass').value;
+      const err   = document.getElementById('admin-modal-err');
+      if (loginAdmin(email, pass)) {
+        document.getElementById('admin-modal').classList.remove('active');
+        window.location.href = 'admin.html';
+      } else {
+        err.style.display = 'block';
+        document.getElementById('admin-modal-pass').value = '';
+      }
+    }
+</script>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
